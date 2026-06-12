@@ -1,0 +1,38 @@
+# Optionales lokales Setup. Für den POC reicht auch "npm run dev" im Root.
+# Beide Services laufen im Dev-Modus mit Hot-Reload und gemountetem Quellcode.
+#
+#   docker compose up
+#
+# Frontend: http://localhost:5173
+# Backend:  http://localhost:3000
+# Tus:      http://localhost:3000/files
+
+services:
+  backend:
+    image: node:22-alpine
+    working_dir: /app/backend
+    command: sh -c "npm install && npm run dev"
+    environment:
+      PORT: "3000"
+      UPLOAD_DIR: "storage/uploads"
+      CORS_ORIGIN: "http://localhost:5173"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app/backend
+      # Anonymes Volume, damit node_modules nicht vom Host überschrieben wird.
+      - /app/backend/node_modules
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app/frontend
+    command: sh -c "npm install && npm run dev -- --host"
+    environment:
+      VITE_API_BASE_URL: "http://localhost:3000"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+    depends_on:
+      - backend

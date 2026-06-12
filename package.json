@@ -1,0 +1,17 @@
+{
+  "name": "resumable-upload-poc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proof of Concept für große, resumable File-Uploads mit Vue 3 (tus-js-client) und Node.js (@tus/server).",
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "test": "npm --prefix backend run test && npm --prefix frontend run test",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
